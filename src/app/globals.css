@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  /* Tabular, monospaced treatment for calculator readouts. */
+  .data-readout {
+    @apply font-mono tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.signal.600");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-canvas-line bg-canvas-card shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-signal-600 px-5 py-3
+      text-sm font-semibold text-white shadow-raised transition-colors hover:bg-signal-700
+      focus-visible:outline-signal-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-canvas-line
+      bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-canvas
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-canvas-line bg-white px-3.5 py-2.5 text-base text-ink
+      placeholder:text-ink-soft focus-visible:outline-signal-600;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-sm font-medium text-ink-muted;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wide text-signal-600;
+  }
+}
